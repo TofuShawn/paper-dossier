@@ -38,8 +38,8 @@ Vertical rhythm runs on 8px. Every gap, every padding, every margin is a multipl
   <div><dt>56</dt><dd>section to section</dd></div>
 </dl>
 
-The body line-height is 1.98 on 13px, which is 25.74px — not a multiple of 8. The
-documentation for this system says 24px and the stylesheet says 1.98, and the
+The body line-height is 1.98 on 13px, which is 25.74px and not a multiple of 8.
+The documentation for this system says 24px and the stylesheet says 1.98, and the
 stylesheet wins because I read the rendered page, not the doc. A strict baseline
 is a means, not an end: what matters is that adjacent blocks land on the same
 rhythm, not that every line box is divisible by eight.
@@ -72,7 +72,7 @@ there is exactly one right answer.
 ```
 
 The `min-width: 0` on grid children is load-bearing and easy to forget. Without
-it a long unbroken string — a URL, a serial number, a base64 blob — refuses to
+it a long unbroken string (a URL, a serial number, a base64 blob) refuses to
 shrink, blows out its `1fr` track, and pushes the whole grid sideways. You will
 not notice until you paste a long token into a post.
 

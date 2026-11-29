@@ -6,10 +6,9 @@ because a screenshot could not answer it: whether a dashed fold cuts a
 descender between two letters is invisible at 1×, and "the type looks a bit
 heavy" is not a number you can regress against.
 
-They are not a test suite. `npm run verify` is the test suite, and it is
-deliberately browser-free so it runs anywhere. These are the opposite: they
-need a real layout engine, they print measurements, and reading them is the
-point.
+They are not a test suite. `npm run verify` is the test suite, and it runs
+without a browser so it works anywhere. These are the opposite: they need a real
+layout engine, they print measurements, and reading them is the point.
 
 ```bash
 node scripts/probe.mjs                 # list every probe
@@ -18,7 +17,7 @@ node scripts/probe.mjs skinprobe --page tags   # one that needs a target page
 node scripts/probe.mjs sweep --raw     # whole DOM instead of just the output
 ```
 
-`npm run build` first — the probes measure the built site in `dist/`, so they
+`npm run build` first. The probes measure the built site in `dist/`, so they
 need one.
 
 ## How they work, and why that shape
@@ -27,8 +26,8 @@ Every probe is the same trick: load the built site into a same-origin
 `<iframe>`, wait for it to settle, then read `contentDocument` and compute a
 number. Same-origin is what makes `frame.contentDocument` readable at all,
 which is why the runner copies the probe into `dist/_probe/` and serves it from
-the site root — a probe served from `scripts/` would be a different origin and
-every measurement would come back as an empty document.
+the site root. A probe served from `scripts/` is a different origin and every
+measurement comes back as an empty document.
 
 Two things this buys that a screenshot cannot:
 
@@ -36,8 +35,8 @@ Two things this buys that a screenshot cannot:
   actual glyphs. A `<p>` box overlapping a rule means nothing; a glyph
   overlapping it is the bug. Several probes (fold, seal, tab) depend on this.
 - **Computed values after the page settles.** Reveal animations, lazy canvases
-  and the skin switcher all resolve after load. A probe scrolls the page to
-  fire the `IntersectionObserver`s first — measuring a page nobody has scrolled
+  and the skin switcher all resolve after load. A probe scrolls the page to fire
+  the `IntersectionObserver`s first, because measuring a page nobody has scrolled
   measures nothing.
 
 Output is either plain lines in `<pre id="out">` or a `RESULT:` JSON blob. The
@@ -50,11 +49,11 @@ person deciding whether to change a rule.
 
 | Probe | Answers | Needs a page |
 | --- | --- | --- |
-| `probe` | The general harness: horizontal overflow, contrast ratios, resolved tokens, canvases, reveals, missing alt text, errors — across several pages and two widths in one pass. | no — takes a JSON array, defaults to 4 pages |
+| `probe` | The general harness: horizontal overflow, contrast ratios, resolved tokens, canvases, reveals, missing alt text, errors. Covers several pages and two widths in one pass. | no, it takes a JSON array and defaults to 4 pages |
 | `sweep` | The same sweep over every page × skin × width. Prints one row per combination so a regression is a diff. | no |
 | `fidelity` | Resolved design tokens, grid math, the type ramp as rendered, and which print artifacts are present. This is the "did the skin actually load" check. | yes |
 | `errprobe` | Console errors and uncaught exceptions per page. | no |
-| `sheetbox` | The `.spread` boxes on every page — top, height, width — so a sheet that grew without anyone noticing shows up as a number. | no |
+| `sheetbox` | The `.spread` boxes on every page: top, height, width. A sheet that grew without anyone noticing shows up as a number. | no |
 | `deadprobe` | Ink occupancy per 50px band, and runs of ≥150px with nothing painted. Finds dead space at the bottom of a sheet. | no |
 | `fillprobe` | Where the last ink element inside a sheet stops, and how much void is left below it. | no |
 | `widthprobe` | Box geometry and overflow for the key containers at one width. | yes |
@@ -75,11 +74,11 @@ person deciding whether to change a rule.
 | `coverprobe` | Where content actually stops in the left column of the cover; plate size; ink mass. | no |
 | `coverprobe2` | Every descendant of the cover with a real box, plus vertical occupancy per column band. | no |
 | `overlap` | Whether the sticker or tape covers the left text column, whether it escapes the sheet, and whether the body collides with the foot. | yes |
-| `rectprobe` | The first line box of the `h1` via `Range` — real glyph geometry, not the element's box. | no |
+| `rectprobe` | The first line box of the `h1` via `Range`, which is real glyph geometry and not the element's box. | no |
 | `kidsprobe` | Child box widths inside the cover at 390px, to catch a child that refuses to shrink (`min-width`, `white-space`). | yes |
 | `boxprobe` | Boxes of the tag cloud and `.punch` furniture. | no |
 | `punchprobe` | Lone Trail's punch-card block: the box of every part, the dot grid, and whether the matrix scrolls past its column. | no |
-| `cvprobe` | The cover at `?skip=1`, per skin — boxes, background, display, and the first text node. The "did the cover build itself" check. | no |
+| `cvprobe` | The cover at `?skip=1`, per skin: boxes, background, display, and the first text node. The "did the cover build itself" check. | no |
 | `tabprobe` | What actually paints at the tab's centre, and whether the tab box overlaps any text. Includes the keyboard case: `S` in the input must not toggle. | no |
 
 ### Effects and motion
@@ -87,7 +86,7 @@ person deciding whether to change a rule.
 | Probe | Answers | Needs a page |
 | --- | --- | --- |
 | `fxprobe` | The scanline layer: does it exist, what is its computed background, does the toggle remove it, does the preference survive a reload. | no |
-| `fxprobe2` | The scanline's real cost — samples the composited pixels of a text block with the layer on and off and reports the spread between dark and light rows. | no |
+| `fxprobe2` | The scanline's real cost. Samples the composited pixels of a text block with the layer on and off, then reports the spread between dark and light rows. | no |
 | `fxprobe3` | Whether a pinned `?fx=off` survives navigation and beats storage, and that a skin with no toggle has no layer. | no |
 | `motionprobe` | Whether anything is actually moving: two frames of the same element, and a count of elements carrying a CSS animation. | no |
 | `clockprobe` | Is the reveal rule applying, or is the animation clock frozen? Forces the end state and reads it back. | yes |
@@ -103,9 +102,9 @@ person deciding whether to change a rule.
 | `canvasprobe` | Whether a canvas was actually painted or left at its default size. | yes |
 | `clickprobe` | Does clicking the seal dismiss it, and do the cover reveals become visible afterwards. | yes |
 
-`shot.py` is not a probe page — it summarises a PNG and says whether it is
-painted or blank. It exists because a headless screenshot that silently failed
-looks exactly like a white page.
+`shot.py` is not a probe page. It summarises a PNG and says whether it is painted
+or blank, because a headless screenshot that silently failed looks exactly like a
+white page.
 
 ## Writing a new one
 
@@ -113,17 +112,16 @@ Copy an existing probe that is already shaped like what you need; they are all
 under ~150 lines and none of them share a library, on purpose. Two conventions
 keep the collection usable:
 
-- **Put the question in a comment at the top.** Not "measure the cover" —
-  "where does content actually stop in the left column?". A probe whose
-  question is not written down cannot be deleted later, because nobody can tell
-  whether it still matters.
+- **Put the question in a comment at the top.** Not "measure the cover", but
+  "where does content actually stop in the left column?". A probe whose question
+  is not written down cannot be deleted later, because nobody can tell whether it
+  still matters.
 - **Print numbers, not verdicts.** `overlap=0.0%` can be re-judged when the
   design changes; `PASS` cannot.
 
-If a probe answers a question that is now settled forever — the feature it
-measured is gone, or the rule it checked is enforced by `npm run check` — delete
-it. The collection is worth keeping only while every file still answers
-something.
+If a probe answers a question that is settled forever, delete it: the feature it
+measured is gone, or the rule it checked is now enforced by `npm run check`. The
+collection is worth keeping only while every file still answers something.
 
 ## Why these are in the repository at all
 
@@ -134,6 +132,6 @@ them by path as the evidence behind specific conclusions, and because the
 alternative is worse: a design decision defended by "I measured it" with the
 measurement thrown away is indistinguishable from a guess.
 
-That said — thirty-seven of them accumulated before any of this was written
-down, which is how the README ended up pointing at a probe workflow it never
-described. If you add one, add a row above.
+Thirty-seven of them accumulated before any of this was written down, which is how
+the README ended up pointing at a probe workflow it never described. If you add
+one, add a row above.

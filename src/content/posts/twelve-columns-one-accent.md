@@ -18,10 +18,10 @@ scales with content and the accent does not. So the accent gets a budget: roughl
 three percent of the visible page, and every use has to earn its place.
 
 <dl class="meta-rows">
-  <div><dt>Section numbers</dt><dd>yes — they are navigation</dd></div>
-  <div><dt>Figure tags</dt><dd>yes — they are citations</dd></div>
+  <div><dt>Section numbers</dt><dd>yes, they are navigation</dd></div>
+  <div><dt>Figure tags</dt><dd>yes, they are citations</dd></div>
   <div><dt>Links</dt><dd>underline only, colour on hover</dd></div>
-  <div><dt>Headings</dt><dd>never — the weight is enough</dd></div>
+  <div><dt>Headings</dt><dd>never, the weight is enough</dd></div>
   <div><dt>Body text</dt><dd>never</dd></div>
 </dl>
 
@@ -43,7 +43,7 @@ are two numbers to change instead of six.
 ## Contrast
 
 Vermilion `#e9521c` on paper `#f6f3eb` is 3.4:1. That is enough for large text and
-for a rule, and not enough for body copy — which is why the accent never carries
+for a rule, and not enough for body copy. That is why the accent never carries
 body copy. Ink on paper is 15.8:1 and does the actual work.
 
 > If your accent passes AA for body text, it is probably too dark to be an accent.
@@ -51,7 +51,7 @@ body copy. Ink on paper is 15.8:1 and does the actual work.
 ## One more constraint
 
 The colour bar in the cover's metadata block contains five swatches, four of which
-are not in the palette at all — process cyan, magenta, yellow, and black. That is
-deliberate. It is a printer's colour control strip, and it belongs to the fiction
-of the page rather than to the design system. The fiction is allowed one exception.
-The layout is not.
+are not in the palette at all: process cyan, magenta, yellow, and black. That is
+on purpose. It is a printer's colour control strip, and it belongs to the fiction
+of the page rather than to the design system. The fiction is allowed one
+exception. The layout is not.

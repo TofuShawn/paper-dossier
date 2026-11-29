@@ -10,7 +10,7 @@ code: 'OA-0417'
 ---
 
 An archive is not a pile. The difference is that a pile grows and an archive
-accumulates — one has no shape, the other has a rule about what may be added and
+accumulates: one has no shape, the other has a rule about what may be added and
 where it goes.
 
 I have kept this site in one form or another for eleven years. The versions I
@@ -28,7 +28,7 @@ The codes are assigned in the order entries are written, not the order they are
 published. This means a code can appear out of sequence, which looks like a bug
 and is actually the point: the code records *when I thought of it*.
 
-Feeds have no such property. A feed is an ordering, not an identity — the same
+Feeds have no such property. A feed is an ordering, not an identity. The same
 post appears at position 1 and then position 400 and then nowhere. You cannot
 cite a feed. You can only cite a moment in it.
 
@@ -88,8 +88,8 @@ Three things, in order of how much they matter:
 2. Never delete. Mark superseded and link forward.
 3. Pick a typeface you can live with for a decade. You will.
 
-The rest — the motion, the sound, the seal — is furniture. It is nice furniture,
-and I spent an unreasonable amount of time on it, but it is not the archive. The
+The rest (the motion, the sound, the seal) is furniture. It is nice furniture, and
+I spent an unreasonable amount of time on it, but it is not the archive. The
 archive is the numbering and the refusal to rewrite.
 
 <aside class="sidenote">

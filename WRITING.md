@@ -4,7 +4,7 @@ How to add a post in a form the site will actually render well.
 
 This repository is a **template**. It ships with five sample posts so that a
 fresh clone has something to display, but they are demonstration content, not
-anyone's archive — delete them. The rules below fall into two groups, and the
+anyone's archive, so delete them. The rules below fall into two groups, and the
 difference matters:
 
 - **Structural rules are requirements.** Heading depth, required frontmatter,
@@ -27,7 +27,7 @@ voice, see [Voice](#voice-the-sample-content).
 Every post is one of two shapes, and the shape is a decision you make before you
 start writing.
 
-### Note — under ~400 words, no headings
+### Note: under ~400 words, no headings
 
 A note is a remark with a date attached. It has no `##` sections, no argument to
 build, and no conclusion. It is allowed to be one idea.
@@ -39,10 +39,10 @@ four-notes-on-silence.md   179 words, 0 headings
 Notes exist because the alternative is not writing them. A site whose smallest
 possible post is 800 words ends up with four posts a year.
 
-Use a note when the thought does not survive expansion — when padding it to
-1200 words would make it worse rather than better.
+Use a note when the thought does not survive expansion, when padding it to 1200
+words would make it worse instead of better.
 
-### Entry — 400–900 words, 2–5 `##` sections
+### Entry: 400–900 words, 2–5 `##` sections
 
 The default. One claim, developed, then stopped. It does not need an
 introduction or a summary; the first paragraph carries the claim and the last
@@ -85,11 +85,11 @@ date: 2025-11-20
 | `code` | no | The short code in the index list. Falls back to the first 8 characters of the slug, uppercased. |
 | `lang` | no | Sets `lang` on `<article>`, for a post written in another language. |
 
-**Why the quotes matter.** `title: Halftone, from scratch` is invalid YAML — the
-comma starts a flow sequence. Quote every title and description. The build error
-names the field, so you will find out, but it is a wasted cycle.
+**Why the quotes matter.** `title: Halftone, from scratch` is invalid YAML,
+because the comma starts a flow sequence. Quote every title and description. The
+build error names the field, so you will find out, but it is a wasted cycle.
 
-### `code` — the prefix convention
+### `code`: the prefix convention
 
 The code is what the ledger calls the post: printed in the index list, in the
 running head, and in the citation block. Format is `XX-0000`.
@@ -105,11 +105,11 @@ Existing prefixes, by tag:
 | `NT` | notes | `NT-0004` |
 
 Invent a new prefix only for a genuinely new subject. The number is a serial, not
-a date — it does not need to increase, and reusing a retired number is fine.
-Leaving `code` out is also fine: the slug fallback is ugly on purpose, which is
-a gentle nudge to set one.
+a date: it does not need to increase, and reusing a retired number is fine.
+Leaving `code` out is also fine. The slug fallback is ugly on purpose, which is a
+gentle nudge to set one.
 
-### `tags` — start from the sample vocabulary
+### `tags`: start from the sample vocabulary
 
 The five sample posts use nine tags. A new clone can start there, because an
 empty `/tags/` page looks broken, and a tag vocabulary you did not choose is
@@ -121,11 +121,11 @@ archives (2) notes (1)     colour (1)       canvas (1)
 ```
 
 **These are not binding.** Once you are writing your own archive, replace them
-wholesale — the vocabulary should describe your subjects, not this template's.
+wholesale: the vocabulary should describe your subjects, not this template's.
 `/tags/` is a ruled register where every tag takes a row, so keep the final list
-to something a reader can scan: roughly five to twelve tags, and a tag that
-holds one post for a long time is a label rather than a category. Merge it into
-a neighbour or fold it back into the post.
+to something a reader can scan. Roughly five to twelve tags, and a tag that holds
+one post for a long time is a label instead of a category. Merge it into a
+neighbour or fold it back into the post.
 
 Whatever you settle on: lowercase, one word where possible, no plurals.
 
@@ -163,7 +163,7 @@ after long ones. The rhythm is a print rhythm, not a blog rhythm.
 proves its thesis reads as advocacy. The strongest samples argue against
 themselves for a paragraph and then come back.
 
-**End without a summary.** The last line is a fact, an aphorism, or an image —
+**End without a summary.** The last line is a fact, an aphorism, or an image,
 never "in conclusion". Compare:
 
 > The fiction is allowed one exception. The layout is not.
@@ -182,7 +182,7 @@ Almost nothing above. Two things are:
 - **Do not end by summarising what you just said.** The reader finished the
   post; they were there. A summary is a tell that the piece had no ending.
 
-Everything else — the measurements, the concessions, the aphorisms — belongs to
+Everything else (the measurements, the concessions, the aphorisms) belongs to
 whoever wrote these samples.
 
 ### What to avoid
@@ -198,21 +198,21 @@ whoever wrote these samples.
 
 ## Markdown support
 
-Standard Markdown plus inline HTML, which is enabled deliberately — the print
+Standard Markdown plus inline HTML, which is enabled on purpose: the print
 furniture below only exists as raw HTML.
 
 ### Supported
 
 | Syntax | Rendering |
 | --- | --- |
-| `## Heading` / `### Heading` | Section head, auto-numbered in the TOC. `####` and deeper are ignored by the TOC — do not use them. |
+| `## Heading` / `### Heading` | Section head, auto-numbered in the TOC. `####` and deeper are ignored by the TOC, so do not use them. |
 | `**bold**` | Ink weight. Used for the lead-in of a paragraph. |
 | `*italic*` | Contrast emphasis. Reserved for single words. |
 | `` `code` `` | Inline, monospace, tinted ground. |
 | ` ```lang ` | Fenced block, syntax-highlighted. Needs a language tag. |
 | `> quote` | Indented with a rule. Used for the one line you want remembered. |
 | `- item` / `1. item` | List with printed markers. |
-| `---` | A rule. Use sparingly — sections already have rules. |
+| `---` | A rule. Use sparingly; sections already have rules. |
 | `[text](url)` | Underlined, colour on hover only, never colour at rest. |
 | `![alt](src)` | Image inside prose. Prefer a `<Plate>` (below). |
 | Tables | Rendered, but prefer `<dl class="meta-rows">` for label/value pairs. |
@@ -223,35 +223,34 @@ furniture below only exists as raw HTML.
 unhighlighted. Available: `css`, `html`, `js`, `ts`, `json`, `yaml`, `bash`,
 `md`, `astro`.
 
-Note the themes: code blocks are rendered **dark on paper** in both skins, which
-is deliberate — a code block is a photographic plate, not a text block. Do not
+Note the themes: code blocks are rendered **dark on paper** in both skins. That
+is on purpose. A code block is a photographic plate, not a text block, so do not
 try to make it match the page.
 
 ---
 
 ## Structured blocks
 
-These are raw HTML in the Markdown. They are styled by both skins, so they work
-in either theme — that is the whole point of putting them in base structure
-rather than a skin.
+These are raw HTML in the Markdown. Both skins style them, so they work in either
+theme, which is why they live in base structure and not in a skin.
 
-### `<dl class="meta-rows">` — a label/value table
+### `<dl class="meta-rows">`: a label/value table
 
 The workhorse. Anywhere you would write "X: Y" five times.
 
 ```html
 <dl class="meta-rows">
-  <div><dt>Section numbers</dt><dd>yes — they are navigation</dd></div>
-  <div><dt>Figure tags</dt><dd>yes — they are citations</dd></div>
+  <div><dt>Section numbers</dt><dd>yes, they are navigation</dd></div>
+  <div><dt>Figure tags</dt><dd>yes, they are citations</dd></div>
   <div><dt>Links</dt><dd>underline only, colour on hover</dd></div>
 </dl>
 ```
 
-Each row is a `<div>` wrapping a `<dt>`/`<dd>` pair. The `div` is required —
-without it the grid has nothing to lay out. Values are short; this is not a
-table for prose.
+Each row is a `<div>` wrapping a `<dt>`/`<dd>` pair. The `div` is required;
+without it the grid has nothing to lay out. Values are short, because this is not
+a table for prose.
 
-### `<div class="sidenote">` — a margin note
+### `<div class="sidenote">`: a margin note
 
 ```html
 <div class="sidenote">
@@ -263,27 +262,27 @@ table for prose.
 Rendered in the margin on wide screens, inline on narrow ones. One or two per
 post; they lose their function if they are every other paragraph.
 
-### `<Plate>` — a figure
+### `<Plate>`: a figure
 
 Import it, do not hand-write the markup:
 
 ```astro
 import Plate from '../../components/Plate.astro';
 
-<Plate variant="orbit" ratio="1 / 1" tag="FIG.01" caption="Orbit — specimen plate" />
+<Plate variant="orbit" ratio="1 / 1" tag="FIG.01" caption="Orbit specimen plate" />
 ```
 
 `variant` is `orbit` | `wave` | `noise` | `figure` | `grid`. It is painted
 procedurally, in the active skin's palette, so it is correct in both themes and
 weighs nothing. Pass `src`/`alt` only for a real image.
 
-**Markdown files cannot use it** — `<Plate>` is an Astro component, and `.md`
-does not compile components. If you want a figure inside a post you have two
-options: the article template's automatic `FIG.01` (shown when the body contains
-a fenced code block), or converting the post to `.mdx`. Adding MDX is a
-dependency decision, not a writing decision — ask before doing it.
+**Markdown files cannot use it.** `<Plate>` is an Astro component, and `.md` does
+not compile components. If you want a figure inside a post you have two options:
+the article template's automatic `FIG.01` (shown when the body contains a fenced
+code block), or converting the post to `.mdx`. Adding MDX is a dependency
+decision and not a writing decision, so ask before doing it.
 
-### `<div class="figcap">` — a figure caption
+### `<div class="figcap">`: a figure caption
 
 Only meaningful under a figure. Uses `<b>` for the tag and a `<span>` for the
 text.
@@ -311,7 +310,7 @@ Post "my-post" has invalid frontmatter:
 ```
 
 If you see this in `npm run dev`, the page you were looking at is now an error
-page — fix the frontmatter and it recovers without a restart.
+page. Fix the frontmatter and it recovers without a restart.
 
 ### Before publishing
 
@@ -327,16 +326,16 @@ typo in prose, but it will catch a post that builds to an empty page.
 
 ## For an AI writing a post
 
-Point the agent at this file. **First establish which of the two jobs it is**, because
-they have opposite instructions:
+Point the agent at this file. **First establish which of the two jobs it is**,
+because they have opposite instructions:
 
-### Job A — improving the template's sample content
+### Job A: improving the template's sample content
 
 The five posts exist so a clone is not an empty shell. An agent working here
 should keep them *about the template's own subject*: layout, print, typography,
-archive-keeping — the things the site is demonstrably built from. The writing
-must remain generic enough to be replaceable, and must not invent an author
-persona, a personal history, or opinions that would commit a new owner to
+archive-keeping. Those are the things the site is demonstrably built from. The
+writing must remain generic enough to be replaceable, and must not invent an
+author persona, a personal history, or opinions that would commit a new owner to
 anything.
 
 Rules for job A:
@@ -354,21 +353,21 @@ Rules for job A:
 7. **Do not invent frontmatter fields.** The Zod schema is strict; unknown keys
    are stripped silently rather than reported.
 
-### Job B — writing someone's actual posts
+### Job B: writing someone's actual posts
 
 Everything about voice is theirs, not yours. Do not import the sample voice, do
 not add the measurements-and-concessions rhythm from the section above, and do
-not "make it consistent with the existing posts" — the existing posts are demo
+not "make it consistent with the existing posts". The existing posts are demo
 material that the owner is replacing.
 
 Rules for job B:
 
 1. **Ask for the voice before writing.** Or better, ask for one paragraph they
    have already written and match that.
-2. **Structure still applies** — modes, frontmatter, heading depth, language
-   tags, no invented fields. Those are layout constraints, not style choices.
-3. **Tags are the owner's choice.** The sample vocabulary is a placeholder. Confirm
-   which tags exist in *their* archive before assigning any.
+2. **Structure still applies**: modes, frontmatter, heading depth, language tags,
+   no invented fields. Those are layout constraints, not style choices.
+3. **Tags are the owner's choice.** The sample vocabulary is a placeholder.
+   Confirm which tags exist in *their* archive before assigning any.
 4. **Do not rewrite their other posts for consistency.** That is the single most
    damaging thing an agent does to someone's archive.
 
@@ -376,5 +375,5 @@ Rules for job B:
 
 What an agent should *not* do: add a "related posts" section, change the prose
 style of posts it was not asked to touch, or delete the sample posts unless
-explicitly told to — the samples are the working example that makes the
-template legible to a new owner.
+explicitly told to. The samples are the working example that makes the template
+legible to a new owner.

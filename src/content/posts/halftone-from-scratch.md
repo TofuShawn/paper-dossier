@@ -39,7 +39,7 @@ for (let ry = 0; ry < rows; ry++) {
 ## Moiré, and the jitter that kills it
 
 A perfectly regular lattice over a perfectly regular image produces interference
-bands — moiré. The fix is to break the regularity by a fraction of a cell:
+bands: moiré. The fix is to break the regularity by a fraction of a cell:
 
 ```js
 const jx = (hash(cx * 1.7 + ry * 2.3) - 0.5) * 0.32 * cell;
@@ -58,9 +58,9 @@ const isAccent = hash(cx * 3.1 + ry * 5.7) > 0.994;
 ```
 
 They are not random decoration. At the density they appear, they read as
-registration error — the tiny drift you get when a spot colour plate is a hair off
+registration error: the tiny drift you get when a spot colour plate is a hair off
 on press. It is a defect, faithfully reproduced, and it is what makes the plate
-look printed rather than generated.
+look printed instead of generated.
 
 ## Developing
 
