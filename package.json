@@ -20,8 +20,8 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "astro": "^7.4.13",
+    "@astrojs/rss": "^4.0.20",
+    "astro": "^7.4.14",
     "zod": "^4.6.7"
   },
   "license": "MIT",
