@@ -1,0 +1,23 @@
+# <domain>: <concise summary in plain English, imperative, <= 72 chars>
+#
+# Design-oriented domains for paper-dossier:
+#   skin(<id>)  visual system, tokens, layout, or plate for one skin
+#               (press | paper | terminal | lone-trail | static | graphic)
+#   type        typefaces, scale, measure, baseline, reading rhythm
+#   layout      shared shell, grid, pages, responsive breakpoints
+#   motion      transitions, reveals, prefers-reduced-motion accessibility
+#   prose       sample posts, UI copy, voice and editorial rewrites
+#   docs        README, DESIGN, SKINS, WRITING, licensing, attribution
+#   fix         visual glitches, contrast, overlap, canvas bugs, broken routes
+#   chore       CI, Docker, dependencies, linting, formatting, scripts
+#
+# Examples:
+#   skin(terminal): rebuild as a full-bleed dark console with fBm contours
+#   skin(graphic): add 45-degree chamfered slicing and Bayer dither plates
+#   prose: tighten UI copy and remove repetitive phrasing in sample posts
+#   fix(paper): sample burin weight per column so the moon stops banding
+#   docs: switch code to Apache-2.0 and prose to CC BY 4.0
+#
+# Body (optional — explain *why* and any visual/a11y trade-offs, wrap at 72):
+# - What changed visually or structurally, and why the previous version fell short.
+# - Mention reduced-motion / mobile / verify checks if relevant.
