@@ -265,6 +265,7 @@
   position: relative;
   z-index: 3;
   background: var(--bg-sheet);
+  border-top: 3px solid var(--fg);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -347,18 +348,22 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 11px 7px;
+  padding: 8px 16px 8px 12px;
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   font-stretch: 112%;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--fg-mute);
-  border: 1px solid var(--rule);
+  color: var(--fg);
+  background: var(--bg-elev);
+  border: 0;
   cursor: pointer;
   list-style: none;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transition:
+    color var(--dur-fast) var(--ease-mech),
+    background var(--dur-fast) var(--ease-mech);
 }
 
 .skin-switch summary::-webkit-details-marker {
@@ -367,19 +372,27 @@
 
 .skin-switch summary:hover,
 .skin-switch[open] summary {
-  color: var(--fg);
-  border-color: var(--fg);
+  color: var(--on-accent);
+  background: var(--accent);
 }
 
 /* The dot is the one place the raw fill is used as a mark rather than a ground:
-   it sits beside a word, not in place of one, so a 7px yellow square reads as a
-   swatch on a label rather than as an invisible indicator. */
+   it sits beside a word, not in place of one, so an 8px yellow square reads as a
+   swatch on a label. On hover/open the button itself turns yellow, so the dot
+   flips to ink to stay legible. */
 .skin-switch .dot {
   width: 8px;
   height: 8px;
   border-radius: 0;
   background: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--rule);
+  box-shadow: inset 0 0 0 1px var(--fg);
+  transition: background var(--dur-fast) var(--ease-mech);
+}
+
+.skin-switch summary:hover .dot,
+.skin-switch[open] summary .dot {
+  background: var(--fg);
+  box-shadow: none;
 }
 
 .skin-switch ul {
@@ -443,15 +456,21 @@
   margin-top: 2px;
 }
 
-/* The active marker is a highlighter stroke, not a chip: a 2px yellow bar under
-   the name, which is the only form the raw fill can take over text. */
+/* Active skin marker: a crisp micro yellow chip with ink text (17.03:1). */
 .skin-switch .cur {
   display: none;
-  margin-left: 7px;
-  width: 14px;
-  height: 2px;
+  margin-left: 8px;
+  padding: 1px 5px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   vertical-align: middle;
   background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--fg);
 }
 
 .skin-switch [aria-pressed='true'] .cur {
@@ -513,6 +532,12 @@
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   color: var(--accent-text);
+}
+
+.rh .no::before {
+  content: '// ';
+  color: var(--fg-mute);
+  font-weight: 600;
 }
 
 .rh .ti {
@@ -737,8 +762,8 @@
   padding-top: calc(var(--fs-cover) * 1.08);
 }
 
-/* The title breaks the gutter: it is allowed to be as wide as the whole body
-   minus 40px, regardless of the track it started in. */
+/* The title breaks the gutter and is drawn twice: once in ink, once in
+   `--accent-mid`, offset by `--mis-x/--mis-y` as a misregistered second plate. */
 .cv-left .t-cover {
   position: relative;
   z-index: 1;
@@ -747,30 +772,11 @@
   margin: 0 0 26px;
 }
 
-/* The volume line: no box. A bordered chip here was the console's way of making
-   a label look like a part; on paper the label is just a label, and the space
-   above it is doing the framing. */
+/* The volume line: no box, just clean spacing above the cover title. */
 .cv-left > .t-micro:first-child {
   display: block;
   color: var(--fg-mute);
   margin-bottom: 22px;
-}
-
-/* The cover title is drawn twice: once in ink, once in `--accent-mid`, and the
-   second plate is offset by `--mis-x/--mis-y`. Misregistration is an acid
-   structural gesture — it draws attention to the printing as printing — and it
-   costs nothing but a pseudo-element. It happens on the biggest type on the
-   sheet and nowhere else at that size.
-
-   `--accent-mid` and not the raw yellow: the second plate has to be *visible*
-   against paper, and #FFFA00 is 1.07:1. The offset dupe is exactly what a
-   colour that cannot be seen would look like if it were a line, so the ladder
-   does its job here. The text comes from `data-plate` via `attr()`; every other
-   skin ignores the attribute. */
-.cv-left .t-cover {
-  position: relative;
-  margin: 0 0 26px;
-  z-index: 0;
 }
 
 .cv-left .t-cover::after {
@@ -794,10 +800,11 @@
 
    The four stops are the four palette tiers, so the wedge doubles as the key. */
 .cv-rule {
+  --rule-tilt: -1.1deg;
   height: 7px;
   margin: 0 0 32px;
-  width: calc(100% + 150px);
-  transform: rotate(-1.1deg);
+  width: calc(100% + 36px);
+  transform: rotate(var(--rule-tilt));
   transform-origin: left center;
   background: linear-gradient(
     90deg,
@@ -886,9 +893,27 @@
 
 .plate {
   position: relative;
-  border: 1px solid var(--rule);
+  z-index: 0;
+  border: 1px solid var(--fg);
   background: var(--bg-elev);
-  margin: 0;
+  margin: 0 6px 6px 0;
+}
+
+/* Hard-edged 45-degree hatching offset shadow: architectural depth without soft blur. */
+.plate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(6px, 6px);
+  z-index: -1;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 4px,
+    rgba(17, 17, 16, 0.16) 4px 5px
+  );
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  pointer-events: none;
 }
 
 .plate canvas,
@@ -1036,6 +1061,10 @@
    child carries the hairline. In this skin the rule is allowed to run past the
    bottom of the shorter bay instead of stopping with it, which is what makes the
    spread look ruled by a press rather than boxed by a layout engine. */
+.g > :first-child:not(:last-child) {
+  padding-right: 28px;
+}
+
 .g > * + * {
   border-left: 1px solid var(--rule-soft);
   padding-left: 28px;
@@ -1082,8 +1111,9 @@
   top: 3px;
   bottom: 3px;
   background: var(--accent-soft);
+  border-left: 3px solid var(--fg);
   opacity: 0;
-  transition: opacity var(--dur-fast) linear;
+  transition: opacity var(--dur-fast) var(--ease-mech);
   z-index: -1;
 }
 
@@ -1095,6 +1125,10 @@
 .ix-row .code {
   grid-column: 1;
   grid-row: 1;
+  display: inline-block;
+  justify-self: start;
+  padding: 1px 4px;
+  margin-left: -4px;
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 600;
@@ -1102,6 +1136,15 @@
   letter-spacing: 0.11em;
   color: var(--fg-mute);
   font-variant-numeric: tabular-nums;
+  transition:
+    background var(--dur-fast) var(--ease-mech),
+    color var(--dur-fast) var(--ease-mech);
+}
+
+.ix-row:hover .code,
+.ix-row:focus-visible .code {
+  background: var(--fg);
+  color: var(--bg-sheet);
 }
 
 /* `.nm` and `.en` sit inside a wrapper `<span>` (see IndexRow.astro), not
@@ -1116,6 +1159,7 @@
   font-weight: 500;
   color: var(--fg);
   line-height: 1.4;
+  transition: transform var(--dur-fast) var(--ease-mech);
 }
 
 .ix-row .en {
@@ -1124,6 +1168,7 @@
   font-family: var(--font-body);
   font-size: 12px;
   color: var(--fg-mute);
+  transition: transform var(--dur-fast) var(--ease-mech);
 }
 
 .ix-row .lead {
@@ -1148,6 +1193,12 @@
 .ix-row:focus-visible .nm {
   color: var(--fg);
   font-weight: 600;
+  transform: translateX(6px);
+}
+
+.ix-row:hover .en,
+.ix-row:focus-visible .en {
+  transform: translateX(6px);
 }
 
 .ix-year {
@@ -1309,16 +1360,22 @@
   max-width: none;
 }
 
-/* The accent stroke under it is longer than the heading text and offset below
-   the grey rule, so the two passes visibly miss each other. */
+.prose h2::before {
+  content: '// ';
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* The accent stroke under it uses `--accent-mid` (3.15:1) so the misregistered
+   second pass is legible against paper rather than vanishing at 1.07:1. */
 .prose h2::after {
   content: '';
   position: absolute;
   left: 0;
   width: 96px;
-  bottom: -3px;
-  height: 1px;
-  background: var(--accent);
+  bottom: -4px;
+  height: 2px;
+  background: var(--accent-mid);
   transform: rotate(-0.6deg);
   transform-origin: left center;
 }
@@ -1363,12 +1420,28 @@
 /* The pull quote breaks the measure the other way: it hangs left, into the
    margin the article left empty, and runs wider than the prose it interrupts. */
 .prose blockquote {
-  border-left: 2px solid var(--accent-text);
-  padding: 2px 0 2px 22px;
+  position: relative;
+  border-left: 2px solid var(--fg);
+  padding: 6px 0 6px 26px;
   background: none;
   margin-left: -44px;
   width: calc(100% + 44px);
   max-width: none;
+}
+
+.prose blockquote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 3px,
+    rgba(17, 17, 16, 0.2) 3px 4px
+  );
+  pointer-events: none;
 }
 
 .prose blockquote p {
@@ -1481,18 +1554,28 @@
   font-size: 12px;
 }
 
-/* The marker is the text tier again: 1px of yellow beside a 13px word is a
-   gap, not a marker. */
 .toc a:hover,
 .toc a.on {
   color: var(--fg);
-  border-left-color: var(--accent-text);
+  border-left-color: var(--fg);
+}
+
+.toc a.on {
+  font-weight: 600;
+  border-left-width: 3px;
+  padding-left: 10px;
+  background: var(--accent-soft);
+}
+
+.toc li.lvl3 a.on {
+  padding-left: 22px;
 }
 
 .sidenote {
   background: none;
+  border-top: 2px solid var(--fg);
   border-left: 1px solid var(--rule);
-  padding: 2px 0 2px 18px;
+  padding: 12px 0 4px 18px;
   font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.7;
@@ -1571,11 +1654,12 @@
 }
 
 .post-nav a:hover .ttl {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 3px;
+  margin: 0 -3px;
 }
 
 .post-nav a:hover .dir {
@@ -1717,7 +1801,7 @@
 
    `--accent-mid` (#989200, 3.15:1) and not the raw yellow: at this size the
    numeral has to carry its own edge against paper. The purer value would be
-   legible only because it is huge, and huge is not an accessibility exemption.
+   legible only because it is huge, and huge is not an accessibility exemption. */
 .big-no .t-outline {
   color: var(--accent-mid);
   -webkit-text-stroke: 0;
@@ -2020,7 +2104,8 @@
 
 .ts-throat-dot {
   fill: var(--accent);
-  stroke: none;
+  stroke: var(--fg);
+  stroke-width: 1;
 }
 
 .ts-figure .ts-lead text {
@@ -2087,31 +2172,34 @@
   background: var(--rule);
 }
 
-/* The ceremony's only control, and the one place a whole acid surface is a
-   button: hover fills it with the raw yellow and puts ink on top (17.03:1). */
+/* Primary ceremony button: ink fill at rest, mechanical yellow wipe on hover. */
 .term-seal-btn {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
   align-self: end;
-  padding: 10px 20px 11px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
+  padding: 11px 24px 11px 20px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  background: transparent;
-  color: var(--fg);
+  background: var(--fg);
+  color: var(--bg-sheet);
   border: 1px solid var(--fg);
   cursor: pointer;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--dur-fast) var(--ease-mech),
+    color var(--dur-fast) var(--ease-mech),
+    border-color var(--dur-fast) var(--ease-mech);
 }
 
 .term-seal-btn:hover,
 .term-seal-btn:focus-visible {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: var(--fg);
   color: var(--on-accent);
 }
 
@@ -2388,13 +2476,13 @@
 }
 
 .js-motion .cv-rule {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 520ms var(--ease-out) 120ms;
+  transform: rotate(var(--rule-tilt)) scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-mech) 120ms;
 }
 
 .js-motion .cv-rule.in {
-  transform: scaleX(1);
+  transform: rotate(var(--rule-tilt)) scaleX(1);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2490,8 +2578,9 @@
   }
 
   .cv-rule {
+    --rule-tilt: -0.8deg;
     width: calc(100% + 40px);
-    transform: rotate(-0.8deg);
+    transform: rotate(var(--rule-tilt));
   }
 
   .cv-right {
@@ -2538,6 +2627,10 @@
     grid-template-columns: minmax(0, 1fr) !important;
   }
 
+  .g > :first-child:not(:last-child) {
+    padding-right: 0;
+  }
+
   .g > * + * {
     border-left: 0;
     padding-left: 0;
@@ -2578,7 +2671,17 @@
   }
 
   .cv-rule {
-    transform: rotate(-0.6deg);
+    --rule-tilt: -0.6deg;
+    transform: rotate(var(--rule-tilt));
+  }
+
+  .cv-lockup {
+    gap: 6px 14px;
+  }
+
+  .cv-lockup span + span {
+    padding-left: 0;
+    border-left: 0;
   }
 
   .prose h2::after {

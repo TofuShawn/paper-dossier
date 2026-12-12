@@ -330,6 +330,9 @@ function initSeal() {
     document.querySelectorAll<HTMLElement>('.cover [data-rev]').forEach((el, i) => {
       setTimeout(() => el.classList.add('in'), 50 + i * 70);
     });
+    document.querySelectorAll<HTMLElement>('.cv-rule').forEach((el) => {
+      setTimeout(() => el.classList.add('in'), 140);
+    });
     bootReveals(plate);
   };
 
@@ -380,7 +383,7 @@ function revealSeen(el: HTMLElement, onSeen: () => void) {
 }
 
 function initStagger() {
-  document.querySelectorAll<HTMLElement>('.rh').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('.rh, .cv-rule').forEach((el) => {
     revealSeen(el, () => el.classList.add('in'));
   });
 

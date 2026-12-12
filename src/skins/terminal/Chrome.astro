@@ -11,8 +11,10 @@
  * every skin's chrome into every page, so two skins sharing an id would give
  * `getElementById` two candidates.
  */
-import { featuresOf } from '../registry';
+import { featuresOf, SKINS } from '../registry';
 import { SITE } from '../../lib/site';
+import { POSTS } from '../../lib/posts';
+import { stampDate } from '../../lib/format';
 
 export interface Props {
   /** Show the boot ceremony. Only the cover page passes true. */
@@ -22,6 +24,14 @@ export interface Props {
 const { seal = false } = Astro.props;
 const f = featuresOf('terminal');
 const showSeal = seal && f.unseal;
+
+const entryCount = POSTS.length;
+const totalWords = POSTS.reduce((n, p) => n + p.words, 0);
+const skinCount = SKINS.length;
+const latest = POSTS[0];
+const serial = `AR-${String(entryCount).padStart(3, '0')} · VOL ${String(entryCount).padStart(2, '0')}`;
+const issueDate = latest ? stampDate(latest.dateObj) : '2026.03.01';
+const wordsFormatted = totalWords.toLocaleString('en-US').replace(/,/g, ' ');
 
 const TICKER = [
   'TERMINAL // READ',
@@ -40,11 +50,11 @@ const TICKER = [
  * so the ceremony is a summary rather than theatre.
  */
 const RECORD: [string, string][] = [
-  ['KEY', 'AR-005 · VOL 05'],
+  ['KEY', serial],
   ['CLASS', 'FIELD NOTES · 非虛構卷宗'],
-  ['ISSUE', '2026.03.01 · 5 ENTRIES'],
+  ['ISSUE', `${issueDate} · ${entryCount} ENTRIES`],
   ['INDEX', 'DESIGN · ARCHIVES · GRIDS'],
-  ['SOURCE', 'MDX · ASTRO 7 · STATIC'],
+  ['SOURCE', 'MD · ASTRO 7 · STATIC'],
 ];
 ---
 
@@ -126,8 +136,8 @@ const RECORD: [string, string][] = [
         <svg class="ts-lead" viewBox="0 0 1100 620" preserveAspectRatio="none" aria-hidden="true">
           <path class="ts-lead-line" data-lead-a d="" />
           <path class="ts-lead-line" data-lead-b d="" />
-          <text data-lead-a-text>A₁ entry mass · 2 229 words</text>
-          <text data-lead-b-text>B₁ skin mass · 5 sets</text>
+          <text data-lead-a-text>A₁ entry mass · {wordsFormatted} words</text>
+          <text data-lead-b-text>B₁ skin mass · {skinCount} sets</text>
           <circle class="ts-throat-dot" data-throat cx="0" cy="0" r="2.4" />
           <text class="ts-throat-label" data-throat-label x="0" y="0" text-anchor="middle">
             L₁ · shared throat
@@ -145,8 +155,8 @@ const RECORD: [string, string][] = [
       <button class="term-seal-btn" type="button">
         Enter the archive
       </button>
-      <p class="ts-tail" data-ts-tail>
-        E index array[]: 5 of 5 entries resolved
+      <p class="ts-tail" data-ts-tail data-entry-count={String(entryCount)}>
+        E index array[]: {entryCount} of {entryCount} entries resolved
       </p>
     </footer>
   </div>
@@ -506,11 +516,12 @@ const RECORD: [string, string][] = [
     }
 
     /* --- the status line: it is a log, so let it act like one -------------- */
+    var nEntries = (tail && tail.getAttribute('data-entry-count')) || '5';
     var messages = [
-      'E index array[]: 5 of 5 entries resolved',
+      'E index array[]: ' + nEntries + ' of ' + nEntries + ' entries resolved',
       'E route manifest[]: 7 of 7 routes sealed',
       'E type stack[]: 3 families resident',
-      'E plate buffer[]: 5 of 5 figures drawn',
+      'E plate buffer[]: ' + nEntries + ' of ' + nEntries + ' figures drawn',
     ];
     var mi = 0;
     var tailTimer = null;
