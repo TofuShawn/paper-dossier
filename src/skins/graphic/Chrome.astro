@@ -1,0 +1,28 @@
+---
+/**
+ * Graphic Realism chrome: hard-edged scroll rail and Bayer-dithered plate boot.
+ */
+export interface Props {
+  seal?: boolean;
+}
+---
+
+<div class="rail" data-rail aria-hidden="true">
+  <div class="rail-ticks">
+    <i />
+    <i />
+    <i />
+    <i />
+    <i />
+    <i />
+  </div>
+  <div class="rail-thumb" data-rail-thumb>
+    <b class="rail-pct">
+      <span data-rail-pct>000</span>
+    </b>
+  </div>
+</div>
+
+<script>
+  import './client';
+</script>

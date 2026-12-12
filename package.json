@@ -24,7 +24,7 @@
     "astro": "^7.4.13",
     "zod": "^4.6.7"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/TofuShawn/paper-dossier.git"

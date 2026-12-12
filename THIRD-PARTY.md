@@ -36,7 +36,9 @@ The `lone-trail` skin is original to this template. Its visual vocabulary was
 reconstructed from a design-system reference, and it ships no third-party
 artwork.
 
-The `terminal`, `paper` and `static` skins are original to this template as well.
+The `terminal`, `paper`, `static` and `graphic` skins are original to this
+template as well. They use the bundled OFL fonts below (Saira, Inter, and
+JetBrains Mono) and ship no third-party artwork or game assets.
 They are set in **Saira**, a variable font by Omnibus-Type, under the SIL Open
 Font License 1.1. The subset that ships is
 [`public/fonts/Saira.woff2`](public/fonts/Saira.woff2) — 86 kB, Latin plus the

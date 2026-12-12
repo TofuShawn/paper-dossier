@@ -365,12 +365,14 @@ Adding a skin means copying one folder. Two things make that work:
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The template is yours to fork, sell, or strip for
-parts.
+Dual-licensed by asset type:
+
+- **Code, skins, stylesheets, and scripts**: Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Sample posts and documentation**: Creative Commons Attribution 4.0 International (CC BY 4.0). See [LICENSE-CONTENT](LICENSE-CONTENT).
+- **Bundled fonts**: SIL Open Font License 1.1. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
 The Press skin is derived from
 [`Rad-Weed/rhine-lab-motion`](https://github.com/Rad-Weed/rhine-lab-motion),
 which is MIT; that notice must stay with the skin and is reproduced in
-[THIRD-PARTY.md](THIRD-PARTY.md). Lone Trail is original to this template: its
-visual vocabulary was reconstructed from a design-system reference page, not
-copied from game assets.
+[THIRD-PARTY.md](THIRD-PARTY.md). Lone Trail, Terminal, Paper, Static, and
+Graphic are original to this template and ship no third-party game assets.

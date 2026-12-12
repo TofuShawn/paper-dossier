@@ -1,0 +1,19 @@
+paper-dossier
+Copyright 2026 TofuShawn
+
+This product includes software developed by TofuShawn
+(https://github.com/TofuShawn/paper-dossier).
+
+Source code is licensed under the Apache License, Version 2.0 (LICENSE).
+Original prose, sample posts, and documentation are licensed under the
+Creative Commons Attribution 4.0 International License (LICENSE-CONTENT).
+
+Third-party components and attributions (see THIRD-PARTY.md for full texts):
+- src/skins/press/ is derived from Rad-Weed/rhine-lab-motion (MIT License,
+  Copyright (c) 2026 Rad-Weed).
+- public/fonts/Saira.woff2 is licensed under the SIL Open Font License 1.1
+  (Omnibus-Type).
+- public/fonts/Inter.woff2 is licensed under the SIL Open Font License 1.1
+  (Rasmus Andersson).
+- public/fonts/JetBrainsMono.ttf is licensed under the SIL Open Font License 1.1
+  (JetBrains).
