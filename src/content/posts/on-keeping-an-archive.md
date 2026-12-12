@@ -1,7 +1,7 @@
 ---
 title: 'On keeping an archive'
 titleCn: '论归档'
-description: 'Why a personal site should behave like a bound volume rather than a feed: numbering, fixity, and the discipline of not rewriting the past.'
+description: 'Why a personal site holds up better as a numbered volume than a reverse-chronological feed: stable codes, visible revisions, and fixed layout rules.'
 date: 2026-02-14
 updated: 2026-03-02
 tags: ['writing', 'archives', 'design']
@@ -9,65 +9,66 @@ featured: true
 code: 'OA-0417'
 ---
 
-An archive is not a pile. The difference is that a pile grows and an archive
-accumulates: one has no shape, the other has a rule about what may be added and
-where it goes.
+An archive differs from a miscellaneous folder in one plain way: it has rules
+about what enters and where it sits. Without those rules, a site just accumulates
+loose posts until nobody, including the author, can find anything from two years
+ago.
 
-I have kept this site in one form or another for eleven years. The versions I
-regret are the ones I rebuilt to look current. The versions that survived are the
-ones where I only ever added.
+Over time, sites rebuilt to chase current visual trends tend to lose old URLs and
+old context. The ones that remain useful are usually the ones that kept adding to
+a stable structure.
 
 ## The numbering problem
 
-Every entry here carries a code. It is not decorative. A code makes an entry
-referenceable from outside itself: I can write a footnote that says *see OA-0417*
-and the footnote will still resolve in ten years, because the code is bound to the
-file and not to the URL.
+Every entry here carries a short code like `OA-0417`. Bound to the entry itself
+rather than its current URL slug, a code lets you cite a piece in a footnote and
+expect the reference to still make sense years later.
 
-The codes are assigned in the order entries are written, not the order they are
-published. This means a code can appear out of sequence, which looks like a bug
-and is actually the point: the code records *when I thought of it*.
+Codes follow the order in which entries are drafted, even when publication happens
+out of order. Seeing a lower number appear after a higher one tells you the draft
+sat on the desk for a while before going out.
 
-Feeds have no such property. A feed is an ordering, not an identity. The same
-post appears at position 1 and then position 400 and then nowhere. You cannot
-cite a feed. You can only cite a moment in it.
+Social feeds work the opposite way. A post starts at the top, sinks to position
+400, and effectively vanishes. You can link to a timestamp, yet there is no real
+shelf location to point back to.
 
-> A blog post with no stable address is a remark, not a record.
+> Without a stable identifier, an essay behaves more like a passing remark than
+> something you can cite later.
 
 ## Fixity
 
-The second rule is that published entries do not change. I add a revision line
-at the foot when I am wrong, and I leave the wrong sentence standing above it.
-This is uncomfortable and it is the entire value of the exercise.
+Once published, an entry stays intact. When a claim turns out wrong, a dated
+revision note goes at the bottom while the original wording remains above it.
+Leaving old mistakes visible feels awkward at first, yet it preserves an honest
+record of how the thinking changed.
 
 <dl class="meta-rows">
-  <div><dt>Rule 01</dt><dd>Add, do not rewrite</dd></div>
-  <div><dt>Rule 02</dt><dd>Number everything citable</dd></div>
-  <div><dt>Rule 03</dt><dd>Date the revision, not the entry</dd></div>
+  <div><dt>Rule 01</dt><dd>Append revisions instead of silently rewriting</dd></div>
+  <div><dt>Rule 02</dt><dd>Assign a code to everything worth citing</dd></div>
+  <div><dt>Rule 03</dt><dd>Date the revision separately from the entry</dd></div>
 </dl>
 
 ### What this costs
 
-It costs speed. A feed rewards the reflex; an archive punishes it. Every entry
-here has been read twice before it goes up, and about a third of what I start
-never arrives.
+It slows down publishing. Feeds reward quick reactions, while a fixed archive
+encourages reading a draft twice before hitting publish. Plenty of half-finished
+notes stay in drafts and never make it into the index.
 
-That ratio is the point. If everything I wrote got published, the archive would
-be a pile again.
+Filtering at the door keeps the index readable. If every passing thought were
+filed automatically, the archive would quickly turn back into a junk drawer.
 
 ## On the typography of records
 
-Paper is a good model because paper cannot reflow. A page is a fixed area and the
-text has to fit it, which forces the writer to make decisions about hierarchy that
-a scrolling column lets them defer forever.
+Print makes a useful reference because a physical page has fixed bounds. Knowing
+the text has to sit inside a defined measure forces clear hierarchy early on,
+whereas an endless scrolling column makes it easy to put off layout decisions.
 
-The grid here is twelve columns on a 1180px measure with a 56px margin and a 20px
-gutter. That leaves each column at 70.67px, and every vertical gap is a multiple
-of 8. The constraint is not aesthetic. It is a way of making the layout answer
-questions I would otherwise leave to instinct.
+This layout uses twelve columns across a 1180px measure, 56px margins, and 20px
+gutters, giving a 70.67px column width and an 8px vertical step. Having those
+numbers fixed ahead of time takes guesswork out of every new page.
 
 ```ts
-// A rule I keep coming back to: identity is not location.
+// Keep the identifier separate from the URL slug.
 type Entry = {
   code: string;   // stable, assigned once
   slug: string;   // may change if the title changes
@@ -76,23 +77,22 @@ type Entry = {
 };
 ```
 
-The code is the identity. The slug is a convenience. If I rename an entry, the
-slug moves and the code does not, and any old link that used the code still works
-because codes resolve through a lookup rather than through the path.
+Keeping `code` independent of `slug` means a title edit can update the URL without
+breaking references that point to the entry code.
 
-## What I would tell someone starting
+## Starting a new archive
 
-Three things, in order of how much they matter:
+Three habits worth setting up early:
 
-1. Number your entries before you have enough of them to need numbering.
-2. Never delete. Mark superseded and link forward.
-3. Pick a typeface you can live with for a decade. You will.
+1. Start numbering entries before the collection feels large enough to need it.
+2. Avoid deleting old posts; mark them superseded and link to the newer version.
+3. Choose a typeface you will still enjoy reading years from now.
 
-The rest (the motion, the sound, the seal) is furniture. It is nice furniture, and
-I spent an unreasonable amount of time on it, but it is not the archive. The
-archive is the numbering and the refusal to rewrite.
+Motion effects, sound toggles, and cover ceremonies add character to the site,
+yet they remain optional dressing. What actually makes the archive hold up over
+time is consistent numbering and a reluctance to erase old work.
 
 <aside class="sidenote">
-  <b>注 01</b> The seal on the cover is not a loading screen. It is a small
-  ceremony that costs one click and buys the reader a moment of attention.
+  <b>注 01</b> The cover seal works as a quick opening step rather than a loading
+  screen: one click to open the volume, or skip straight past it with <code>?skip=1</code>.
 </aside>

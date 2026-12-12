@@ -1,23 +1,24 @@
 ---
 title: 'Four notes on silence'
 titleCn: '关于安静的四则笔记'
-description: 'Short entries do not need a title of their own. A note is a remark with a date attached, and that is enough.'
+description: 'Short entries do not need a grand thesis. A dated remark can stand on its own.'
 date: 2026-03-01
 tags: ['notes', 'writing']
 code: 'NT-0004'
 ---
 
-**One.** The quietest interface I use every day has no sound at all. That is not
-an argument against sound; it is an argument for it being *off* by default and
-easy to turn on.
+**One.** Most software I spend hours in makes no sound at all. Audio feedback can
+be pleasant when you ask for it, which is a good reason to keep it muted by
+default and put the toggle somewhere obvious.
 
-**Two.** A page that plays a tone on load has made a decision on my behalf about
-whether I am in a meeting. A page that plays a tone when I click a seal has not.
+**Two.** Playing a chime on page load assumes the reader is alone with their
+speakers on. Playing one only after an explicit click respects whoever might be
+sitting across the desk.
 
-**Three.** Reading is a rhythm. Anything that interrupts the rhythm (a popup, a
-sound, a layout shift) costs more than it delivers, and the cost is paid in
-attention that does not come back.
+**Three.** Reading depends on steady pacing. Popups, unsolicited audio, and late
+layout shifts break that pace, and once a reader loses their place in a paragraph,
+they rarely pick it back up cleanly.
 
-**Four.** The best compliment I have received about this site is that someone
-forgot it was a website. That is the whole ambition: to be a document that happens
-to be served over HTTP.
+**Four.** A reader once remarked that they forgot they were looking at a website
+while reading an entry here. For a text-first layout, that is about as good as
+feedback gets.

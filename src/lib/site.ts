@@ -5,7 +5,7 @@ export const SITE = {
   /** Shown in the masthead next to the title. */
   subtitle: 'A field notebook',
   description:
-    'A personal blog built on paper: long-form notes, index cards, and figures, set in a dossier that behaves like print.',
+    'Long-form notes, index cards, and figures laid out like printed sheets.',
   author: 'Your Name',
   /** Used for canonical URLs and RSS. Must match `site` in astro.config.mjs. */
   url: 'https://example.com',
