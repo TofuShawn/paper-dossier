@@ -140,52 +140,72 @@ export function plate(cv: HTMLCanvasElement, { animate = true } = {}): void {
 
   const sample = makeSampler(cv.dataset.plate || 'grain', w, h);
 
-  // Burin lines are widely spaced and dark where the field is dense; the
-  // spacing is fixed so the row count can be computed up front for the reveal.
-  const pitch = Math.max(3.4, Math.min(5.2, h / 96));
-  const rows = Math.ceil(h / pitch) + 1;
+  // Fine copperplate burin spacing: 3.2px–4.2px lets local shading read clearly.
+  const pitch = Math.max(3.2, Math.min(4.2, h / 64));
+  const pad = 10;
+  const innerW = w - pad * 2;
+  const innerH = h - pad * 2;
+  const rows = Math.ceil(innerH / pitch) + 1;
 
   const drawRows = (count: number) => {
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.fillStyle = GROUND;
     ctx.fillRect(0, 0, w, h);
 
-    for (let i = 0; i < count && i < rows; i++) {
-      const y = i * pitch;
-      // Sample across the row and stroke it in runs, so one row is a path
-      // rather than a stack of little rectangles.
-      let runStart: number | null = null;
-      let runWeight = 0;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad, pad, innerW, innerH);
+    ctx.clip();
 
-      const colStep = 2;
-      for (let x = 0; x <= w + colStep; x += colStep) {
-        const d = x > w ? 0 : sample(x, y);
-        if (d > 0.055) {
-          if (runStart === null) runStart = x;
-          runWeight = Math.max(runWeight, d);
-        } else if (runStart !== null) {
-          const weight = Math.min(pitch * 0.92, 0.5 + runWeight * pitch * 1.35);
-          ctx.fillStyle = runWeight > 0.86 ? SPOT : INK;
-          ctx.globalAlpha = 0.5 + runWeight * 0.5;
-          ctx.fillRect(runStart, y + (pitch - weight) / 2, x - runStart, weight);
-          runStart = null;
-          runWeight = 0;
-        }
+    // True variable-width burin strokes: each 2px horizontal step takes its own
+    // local density instead of collapsing the entire row to one max weight.
+    const colStep = 2;
+    for (let i = 0; i < count && i < rows; i++) {
+      const baseY = pad + i * pitch;
+      for (let x = pad; x < w - pad; x += colStep) {
+        const d = sample(x, baseY);
+        if (d <= 0.06) continue;
+
+        const wave = Math.sin(x * 0.032 + i * 0.22 + d * 2.4) * 1.1;
+        const weight = Math.min(pitch * 0.86, 0.45 + Math.pow(d, 1.15) * pitch * 0.88);
+        const isSpot = d > 0.78 && d < 0.94;
+        ctx.fillStyle = isSpot ? SPOT : INK;
+        ctx.globalAlpha = 0.28 + d * 0.68;
+        ctx.fillRect(x, baseY + wave - weight / 2, colStep + 0.35, weight);
       }
     }
     ctx.globalAlpha = 1;
 
-    // A second, vertical passage through the densest part of the plate. Real
-    // engravings cross-hatch their shadows; without this the figure is flat.
-    const pass = Math.ceil((count / rows) * 34);
-    for (let k = 0; k < pass; k++) {
-      const x = (k / 34) * w + 1;
-      for (let y = 0; y < h; y += 4) {
-        if (sample(x, y) < 0.72) continue;
-        ctx.fillStyle = INK;
-        ctx.globalAlpha = 0.42;
-        ctx.fillRect(x, y, 0.9, 3.2);
+    // Delicate 45-degree diagonal cross-hatching only in the deepest shadows.
+    const hatchStep = 5.5;
+    const maxDiag = Math.ceil(((count / rows) * (innerW + innerH)) / hatchStep);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 0.65;
+    ctx.globalAlpha = 0.32;
+    ctx.beginPath();
+    for (let k = 0; k < maxDiag; k++) {
+      const startX = pad + k * hatchStep - innerH;
+      for (let t = 0; t < innerH; t += 4) {
+        const hx = startX + t;
+        const hy = pad + t;
+        if (hx < pad || hx > w - pad) continue;
+        if (sample(hx, hy) > 0.66) {
+          ctx.moveTo(hx, hy);
+          ctx.lineTo(hx + 3.2, hy + 3.2);
+        }
       }
     }
+    ctx.stroke();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+
+    // Classical double-rule bookplate border.
+    ctx.strokeStyle = INK;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pad - 0.5, pad - 0.5, innerW + 1, innerH + 1);
+    ctx.globalAlpha = 0.22;
+    ctx.strokeRect(pad - 3.5, pad - 3.5, innerW + 7, innerH + 7);
     ctx.globalAlpha = 1;
   };
 

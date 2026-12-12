@@ -32,9 +32,9 @@ import type { SkinMeta } from '../contract';
 const terminal: SkinMeta = {
   id: 'terminal',
   name: 'Terminal',
-  tagline: 'Acid layout, one ink',
-  scheme: 'light',
-  themeColor: '#fcfbf7',
+  tagline: 'Dark industrial console, signal yellow',
+  scheme: 'dark',
+  themeColor: '#08090c',
   swatch: '#fffa00',
   features: {
     unseal: true,

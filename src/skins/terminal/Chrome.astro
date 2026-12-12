@@ -387,12 +387,9 @@ const RECORD: [string, string][] = [
       }
     }
 
-    /* Two densities of one ink, not two hues. The console drew the pair in
-           pale blue and coral; on paper the colours are gone by decision, so the
-           pair is separated by *value* instead: the accent's deep tier for one
-           body and the raw yellow for the other. That is what a duotone print
-           does with a single plate — one ink, two screens. */
-    var rgb = '107,100,0';
+    /* Two luminous instrument inks on dark charcoal: cool silver-white for the
+       primary body and pure Endfield signal yellow for the companion body. */
+    var rgb = '226,226,220';
 
     function draw(now) {
       var t = reduce ? 0 : now % 1e7;
@@ -411,12 +408,10 @@ const RECORD: [string, string][] = [
       var cA = tilt([ax, ay, 0]);
       var cB = tilt([bx, by, 0]);
 
-      /* the orbit: each body rides its own path about the barycentre, sampled in
-             the orbital plane and projected — a real orbit seen at an angle, not a
-             drawn ellipse. Dashed, because a solid ring reads as another wire. */
+      /* the orbit: dashed instrument rings in subtle hairline white */
       ctx.lineWidth = 1;
       ctx.setLineDash([2, 6]);
-      ctx.strokeStyle = 'rgba(17,17,16,0.18)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
       [ORB_A * SEP, ORB_B * SEP].forEach(function (rad) {
         ctx.beginPath();
         for (var s = 0; s <= 180; s++) {
@@ -432,16 +427,16 @@ const RECORD: [string, string][] = [
       /* painter's order: whichever body is further back is drawn first */
       var first =
         cA[2] <= cB[2]
-          ? { c: cA, r: R_A, spin: spinA, rgbc: '107,100,0' }
-          : { c: cB, r: R_B, spin: spinB, rgbc: '152,146,0' };
+          ? { c: cA, r: R_A, spin: spinA, rgbc: '226,226,220' }
+          : { c: cB, r: R_B, spin: spinB, rgbc: '255,250,0' };
       var second =
         first.c === cA
-          ? { c: cB, r: R_B, spin: spinB, rgbc: '152,146,0' }
-          : { c: cA, r: R_A, spin: spinA, rgbc: '107,100,0' };
+          ? { c: cB, r: R_B, spin: spinB, rgbc: '255,250,0' }
+          : { c: cA, r: R_A, spin: spinA, rgbc: '226,226,220' };
 
       [first, second].forEach(function (b) {
         rgb = b.rgbc;
-        strokeSets(body(b.c, b.r, b.spin), 0.1, 0.44, 1);
+        strokeSets(body(b.c, b.r, b.spin), 0.12, 0.52, 1);
       });
 
       /* the throat: where the two surfaces meet on the line of centres */
@@ -468,12 +463,12 @@ const RECORD: [string, string][] = [
         var dx = tx - cx;
         var dy = ty - cy;
         var len = Math.sqrt(dx * dx + dy * dy) || 1;
-        var rr = Math.max(0, len - pad) / len;
-        return [cx + dx * rr, cy + dy * rr];
+        var d = Math.min(rpx + pad, len * 0.85);
+        return [cx + (dx / len) * d, cy + (dy / len) * d];
       }
 
-      var rimA = rim(pA[0], pA[1], rApx, axT, ayT, 10);
-      var rimB = rim(pB[0], pB[1], rBpx, bxT, byT, 10);
+      var rimA = rim(pA[0], pA[1], rApx, axT + 80, ayT + 20, 6);
+      var rimB = rim(pB[0], pB[1], rBpx, bxT - 80, byT - 20, 6);
 
       if (textA) {
         textA.setAttribute('x', axT);
