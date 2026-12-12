@@ -4,7 +4,15 @@
  * Strictly honours `prefers-reduced-motion` and guards aspect ratio via
  * `ResizeObserver`.
  */
-import { bootReveals, clamp01, dpr, enableMotion, hash, reduceMotion, settleEverything } from '../../lib/motion';
+import {
+  bootReveals,
+  clamp01,
+  dpr,
+  enableMotion,
+  hash,
+  reduceMotion,
+  settleEverything,
+} from '../../lib/motion';
 import { initRail } from '../../lib/rail';
 
 /* Classic 4x4 Bayer ordered dithering matrix normalised to 0..1 */

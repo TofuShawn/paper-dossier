@@ -195,10 +195,10 @@ export function plate(cv: HTMLCanvasElement, { animate = true } = {}): void {
           const x1 = x0 + step;
           const pts: Array<[number, number]> = [];
 
-          if ((v00 < lv) !== (v10 < lv)) pts.push([x0 + interp(v00, v10, lv) * step, y0]);
-          if ((v10 < lv) !== (v11 < lv)) pts.push([x1, y0 + interp(v10, v11, lv) * step]);
-          if ((v11 < lv) !== (v01 < lv)) pts.push([x1 - interp(v11, v01, lv) * step, y1]);
-          if ((v01 < lv) !== (v00 < lv)) pts.push([x0, y1 - interp(v01, v00, lv) * step]);
+          if (v00 < lv !== v10 < lv) pts.push([x0 + interp(v00, v10, lv) * step, y0]);
+          if (v10 < lv !== v11 < lv) pts.push([x1, y0 + interp(v10, v11, lv) * step]);
+          if (v11 < lv !== v01 < lv) pts.push([x1 - interp(v11, v01, lv) * step, y1]);
+          if (v01 < lv !== v00 < lv) pts.push([x0, y1 - interp(v01, v00, lv) * step]);
 
           if (pts.length >= 2) {
             ctx.moveTo(pts[0][0], pts[0][1]);
@@ -601,10 +601,10 @@ function initHeroTopo() {
           const x0 = cx * step;
           const x1 = x0 + step;
           const pts: Array<[number, number]> = [];
-          if ((v00 < lv) !== (v10 < lv)) pts.push([x0 + interp(v00, v10, lv) * step, y0]);
-          if ((v10 < lv) !== (v11 < lv)) pts.push([x1, y0 + interp(v10, v11, lv) * step]);
-          if ((v11 < lv) !== (v01 < lv)) pts.push([x1 - interp(v11, v01, lv) * step, y1]);
-          if ((v01 < lv) !== (v00 < lv)) pts.push([x0, y1 - interp(v01, v00, lv) * step]);
+          if (v00 < lv !== v10 < lv) pts.push([x0 + interp(v00, v10, lv) * step, y0]);
+          if (v10 < lv !== v11 < lv) pts.push([x1, y0 + interp(v10, v11, lv) * step]);
+          if (v11 < lv !== v01 < lv) pts.push([x1 - interp(v11, v01, lv) * step, y1]);
+          if (v01 < lv !== v00 < lv) pts.push([x0, y1 - interp(v01, v00, lv) * step]);
           if (pts.length >= 2) {
             ctx.moveTo(pts[0][0], pts[0][1]);
             ctx.lineTo(pts[1][0], pts[1][1]);
