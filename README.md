@@ -1,8 +1,16 @@
 # Paper Dossier: a multi-skin blog template
 
+**Live preview:** [dossier.tofuweb.win](https://dossier.tofuweb.win) — try individual skins directly:
+[Press](https://dossier.tofuweb.win/?skin=press) ·
+[Lone Trail](https://dossier.tofuweb.win/?skin=lone-trail) ·
+[Terminal](https://dossier.tofuweb.win/?skin=terminal) ·
+[Paper](https://dossier.tofuweb.win/?skin=paper) ·
+[Static](https://dossier.tofuweb.win/?skin=static) ·
+[Graphic](https://dossier.tofuweb.win/?skin=graphic)
+
 A blog template built on the idea that a website can behave like a printed
 object: numbered spreads, crop marks, a registration target, a fold line, a
-colophon. Five skins ship, and they are far apart on purpose.
+colophon. Six skins ship, and they are far apart on purpose.
 
 - **Press**. A press proof, still on the bed. A sheet pulled for approval, not a
   finished book: crop marks at the corners, a CMYK colour bar and registration
@@ -38,10 +46,16 @@ colophon. Five skins ship, and they are far apart on purpose.
   the cover must still scroll, which is why `body.locked { overflow: auto }`
   matters (the layout locks the body for a ceremony this skin never opens), and
   every reveal has to be visible without help.
+- **Graphic**. Graphic Realism: physical photography (an overcast brutalist
+  relay station and a NASA VAB spacecraft cleanroom) colliding directly with
+  flat, razor-sharp 2D Swiss/industrial graphic blocks in matte obsidian
+  `#0A0A0B`, matte ceramic `#EFEFE9`, and surgical acid lime `#C6FF00`. Transparent
+  canvases stamp vector target brackets, optical reticles, and ruler ticks directly
+  onto the photographs.
 
 These are not colourways of one another. Each sets its own type stack, its own
 page structure and its own way of identifying a page (a plate number, a page
-folio, a clause number). Shipping five is the test: a skin system you have only
+folio, a clause number). Shipping six is the test: a skin system you have only
 ever exercised with one skin is a skin system you have not tested.
 
 ```
@@ -54,6 +68,7 @@ src/
     terminal/          skin 3, acid layout, one ink, on paper
     paper/             skin 4, a printed ledger, set in type
     static/            skin 5, a controlled document; no chrome, no client
+    graphic/           skin 6, graphic realism: real photography × 2D vector overlays
     _template/         copy-me starter; ignored by the registry
     .generated/        build output of scripts/scope-skins.mjs, do not edit
   lib/motion.ts        shared easing, scramble, odometer, reveal, DPR
