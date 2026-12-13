@@ -1,303 +1,267 @@
 /**
- * Graphic Realism client layer — Marathon-inspired Bayer 4x4 ordered dithering
- * specimen renderer + stark vector HUD overlays + high-contrast acid barcode.
- * Strictly honours `prefers-reduced-motion` and guards aspect ratio via
- * `ResizeObserver`.
+ * Graphic — True "Graphic Realism" client layer.
+ *
+ * Self-boots when `[data-skin="graphic"]` is active:
+ *   - Runs the shared reveal, TOC, and section-rail systems.
+ *   - Paints an industrial Obsidian + Acid Lime barcode onto `.barcode`.
+ *   - Keeps `.plate canvas` transparent so the underlying real photograph
+ *     shines through, and stamps razor-sharp flat 2D vector graphic overlays
+ *     (corner brackets, optical target reticle, callout tags, halftone ruler
+ *     strip) directly onto the photograph.
+ *   - Respects `prefers-reduced-motion: reduce` (renders the complete static
+ *     2D overlay without pointer-tracking redraw loops).
  */
 import {
   bootReveals,
-  clamp01,
-  dpr,
+  dpr as getDpr,
   enableMotion,
   hash,
+  isActiveSkin,
   reduceMotion,
   settleEverything,
 } from '../../lib/motion';
 import { initRail } from '../../lib/rail';
 
-/* Classic 4x4 Bayer ordered dithering matrix normalised to 0..1 */
-const BAYER4 = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-].map((row) => row.map((v) => (v + 0.5) / 16));
+const LIME = '#C6FF00';
+const WHITE = '#F5F5F0';
+const INK = '#0A0A0B';
 
-/**
- * Paint a Graphic Realism Bayer-dithered synthetic specimen plate in Jet Black,
- * Electric Cobalt (#0038FF), Acid Lime (#C6FF00), and Ceramic White (#F4F4F1),
- * overlaid with sharp Swiss-brutalist vector target graphics.
- */
-export function plate(cv: HTMLCanvasElement): void {
-  if (cv.dataset.drawn === '1') return;
-  const rect = cv.getBoundingClientRect();
-  if (rect.width < 60 || rect.height < 40) return;
-  cv.dataset.drawn = '1';
+function paintOverlay(canvas: HTMLCanvasElement): void {
+  if (canvas.dataset.grMounted === '1') return;
+  canvas.dataset.grMounted = '1';
 
-  const ctx = cv.getContext('2d');
+  const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const variant = cv.dataset.plate || 'figure';
-  const reduce = reduceMotion();
-
+  const isCover = Boolean(canvas.closest('.cover'));
+  const parent = canvas.parentElement || canvas;
   let w = 0;
   let h = 0;
-  let ratio = 1;
-  let glitchShift = 0;
+  let px = isCover ? 0.52 : 0.49;
+  let py = isCover ? 0.45 : 0.44;
+  let raf = 0;
 
   const resize = () => {
-    const r = cv.getBoundingClientRect();
-    if (r.width < 60 || r.height < 40) return false;
-    ratio = dpr();
-    w = r.width;
-    h = r.height;
-    cv.width = Math.round(w * ratio);
-    cv.height = Math.round(h * ratio);
-    return true;
+    const r = parent.getBoundingClientRect();
+    w = Math.max(180, Math.round(r.width));
+    h = Math.max(120, Math.round(r.height));
+    const scale = getDpr();
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
   };
 
-  const sample = (u: number, v: number): number => {
-    if (variant === 'orbit') {
-      const dx = u - 0.5;
-      const dy = v - 0.5;
-      const r = Math.sqrt(dx * dx + dy * dy);
-      const a = Math.atan2(dy, dx);
-      const rings = Math.sin(r * 24 - a * 2) * 0.5 + 0.5;
-      const sphere = clamp01(1 - r * 2.1);
-      return clamp01(rings * 0.55 + sphere * 0.85);
-    }
-    // Synthetic graphic torus / runner emblem silhouette with hard lighting
-    const dx = u - 0.5;
-    const dy = v - 0.48;
-    const r = Math.sqrt(dx * dx + dy * dy);
-    const ring = Math.exp(-Math.pow(r - 0.25, 2) * 85);
-    const core = Math.exp(-((u - 0.5) ** 2 + (v - 0.48) ** 2) * 32) * 0.9;
-    const diag = Math.sin((u + v) * Math.PI * 5) * 0.14;
-    const shade = clamp01(0.65 - (dx * 0.8 + dy * 0.9));
-    return clamp01((ring * 1.15 + core) * (0.45 + shade * 0.75) + diag * ring);
+  const drawCross = (x: number, y: number, size: number, color: string) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x - size, y);
+    ctx.lineTo(x + size, y);
+    ctx.moveTo(x, y - size);
+    ctx.lineTo(x, y + size);
+    ctx.stroke();
   };
 
-  const render = () => {
-    if (!w || !h) return;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.fillStyle = '#09090b';
+  const drawBracket = (
+    x: number,
+    y: number,
+    bw: number,
+    bh: number,
+    leg: number,
+    color: string
+  ) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x, y + leg);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x + leg, y);
+    ctx.moveTo(x + bw - leg, y);
+    ctx.lineTo(x + bw, y);
+    ctx.lineTo(x + bw, y + leg);
+    ctx.moveTo(x, y + bh - leg);
+    ctx.lineTo(x, y + bh);
+    ctx.lineTo(x + leg, y + bh);
+    ctx.moveTo(x + bw - leg, y + bh);
+    ctx.lineTo(x + bw, y + bh);
+    ctx.lineTo(x + bw, y + bh - leg);
+    ctx.stroke();
+  };
+
+  const draw = () => {
+    if (w < 10 || h < 10) return;
+
+    // Transparent canvas so the real photograph underneath remains sharp
+    ctx.clearRect(0, 0, w, h);
+
+    // Subtle editorial edge vignette so white/lime 2D graphics pop against daylight
+    const vig = ctx.createLinearGradient(0, 0, 0, h);
+    vig.addColorStop(0, 'rgba(10, 10, 11, 0.24)');
+    vig.addColorStop(0.5, 'rgba(10, 10, 11, 0.04)');
+    vig.addColorStop(1, 'rgba(10, 10, 11, 0.36)');
+    ctx.fillStyle = vig;
     ctx.fillRect(0, 0, w, h);
 
-    const px = 3;
-    const cols = Math.ceil(w / px);
-    const rows = Math.ceil(h / px);
+    // Outer razor-thin 2D drafting border
+    const pad = 12;
+    ctx.strokeStyle = 'rgba(245, 245, 240, 0.34)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pad + 0.5, pad + 0.5, w - pad * 2 - 1, h - pad * 2 - 1);
 
-    for (let ry = 0; ry < rows; ry++) {
-      // Optional crisp horizontal scan-slice glitch on hover (0 when reduced motion)
-      const sliceOffset =
-        glitchShift && ry % 17 >= 0 && ry % 17 <= 2 ? Math.round(glitchShift * 6) : 0;
-      const v = ry / rows;
-      for (let cx = 0; cx < cols; cx++) {
-        const u = cx / cols;
-        const val = sample(u, v);
-        if (val < 0.08) continue;
-
-        const thr = BAYER4[ry & 3][cx & 3];
-        const x = (cx + sliceOffset) * px;
-        const y = ry * px;
-
-        if (val > 0.78 && val > thr * 0.95) {
-          ctx.fillStyle = '#f4f4f1';
-          ctx.fillRect(x, y, px, px);
-        } else if (val > 0.46 && val > thr) {
-          ctx.fillStyle = '#c6ff00';
-          ctx.fillRect(x, y, px, px);
-        } else if (val > thr * 0.85) {
-          ctx.fillStyle = '#0038ff';
-          ctx.fillRect(x, y, px, px);
-        }
-      }
+    // Right-edge Swiss ruler ticks
+    const ticks = 14;
+    ctx.strokeStyle = 'rgba(245, 245, 240, 0.52)';
+    ctx.lineWidth = 1;
+    for (let i = 1; i < ticks; i++) {
+      const ty = pad + ((h - pad * 2) * i) / ticks;
+      const major = i % 4 === 0;
+      ctx.beginPath();
+      ctx.moveTo(w - pad - (major ? 10 : 5), Math.round(ty) + 0.5);
+      ctx.lineTo(w - pad, Math.round(ty) + 0.5);
+      ctx.stroke();
     }
 
-    // Crisp 45-degree Graphic Realism diagonal razor slice cutting across the specimen
-    ctx.save();
-    ctx.strokeStyle = '#09090b';
-    ctx.lineWidth = 5;
+    // Flat 2D Acid Lime graphic rhythm strip in bottom-left
+    const stripX = pad + 8;
+    const stripY = h - pad - 18;
+    ctx.fillStyle = LIME;
+    for (let i = 0; i < 11; i++) {
+      const bw = i % 3 === 0 ? 5 : 2;
+      ctx.fillRect(stripX + i * 7, stripY, bw, 8);
+    }
+
+    // Target lock brackets anchored onto the physical object in the photo
+    const tx = Math.round(w * (isCover ? 0.52 : 0.49) + (px - 0.5) * 14);
+    const ty = Math.round(h * (isCover ? 0.45 : 0.44) + (py - 0.5) * 10);
+    const boxW = Math.round(Math.min(w, h) * (isCover ? 0.46 : 0.38));
+    const boxH = Math.round(boxW * (isCover ? 0.84 : 1.08));
+
+    drawBracket(Math.round(tx - boxW / 2), Math.round(ty - boxH / 2), boxW, boxH, 12, LIME);
+
+    // Optical reticle circle + crosshair
+    ctx.strokeStyle = 'rgba(198, 255, 0, 0.9)';
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(w * 0.14, h * 0.92);
-    ctx.lineTo(w * 0.92, h * 0.14);
+    ctx.arc(tx, ty, 14, 0, Math.PI * 2);
+    ctx.stroke();
+    drawCross(tx, ty, 6, WHITE);
+
+    // Diagonal callout leader + flat 2D black/lime tag
+    const lx = Math.min(w - pad - 114, tx + Math.round(boxW * 0.44));
+    const ly = Math.max(pad + 26, ty - Math.round(boxH * 0.44));
+    ctx.strokeStyle = LIME;
+    ctx.lineWidth = 1.25;
+    ctx.beginPath();
+    ctx.moveTo(tx + 11, ty - 11);
+    ctx.lineTo(lx, ly);
+    ctx.lineTo(lx + 12, ly);
     ctx.stroke();
 
-    ctx.strokeStyle = '#c2f500';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.14, h * 0.92);
-    ctx.lineTo(w * 0.92, h * 0.14);
-    ctx.stroke();
+    const label = isCover ? 'OBJ // VAB-01' : 'SITE // 54.2N';
+    ctx.font = '700 9.5px "JetBrains Mono", monospace';
+    const tw = Math.ceil(ctx.measureText(label).width) + 12;
+    ctx.fillStyle = INK;
+    ctx.fillRect(lx + 12, ly - 10, tw, 18);
+    ctx.strokeStyle = LIME;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(lx + 12.5, ly - 9.5, tw - 1, 17);
+    ctx.fillStyle = LIME;
+    ctx.fillText(label, lx + 18, ly + 2.5);
 
-    // Broken vector target ring
-    const cx = w * 0.5;
-    const cy = h * 0.48;
-    const rad = Math.min(w, h) * 0.36;
-    ctx.beginPath();
-    ctx.arc(cx, cy, rad, -0.4, 0.9);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, rad, Math.PI - 0.4, Math.PI + 0.9);
-    ctx.stroke();
-
-    // Magenta micro-crosshair in top-right quadrant
-    ctx.strokeStyle = '#ff1e6e';
-    ctx.lineWidth = 1.5;
-    const mx = w - 28;
-    const my = 28;
-    ctx.beginPath();
-    ctx.moveTo(mx - 8, my);
-    ctx.lineTo(mx + 8, my);
-    ctx.moveTo(mx, my - 8);
-    ctx.lineTo(mx, my + 8);
-    ctx.stroke();
-
-    // High-contrast backing pill for stencil label
-    ctx.fillStyle = '#09090b';
-    ctx.fillRect(8, h - 22, 98, 16);
-    ctx.fillStyle = '#c2f500';
-    ctx.font = '700 9px "JetBrains Mono", monospace';
-    ctx.fillText('BAYER.04 // 45°', 12, h - 11);
-    ctx.restore();
+    // Registration crosses
+    drawCross(pad + 8, h - pad - 30, 4, WHITE);
+    drawCross(w - pad - 14, pad + 14, 4, LIME);
   };
 
-  if (resize()) render();
+  const schedule = () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      draw();
+    });
+  };
 
-  if (!reduce) {
-    cv.addEventListener(
+  resize();
+  draw();
+
+  const ro = new ResizeObserver(() => {
+    resize();
+    draw();
+  });
+  ro.observe(parent);
+
+  if (!reduceMotion()) {
+    canvas.addEventListener(
       'pointermove',
-      (e) => {
-        const r = cv.getBoundingClientRect();
-        const u = (e.clientX - r.left) / r.width;
-        glitchShift = (u - 0.5) * 2;
-        render();
+      (e: PointerEvent) => {
+        const r = canvas.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        schedule();
       },
       { passive: true }
     );
-    cv.addEventListener(
+    canvas.addEventListener(
       'pointerleave',
       () => {
-        glitchShift = 0;
-        render();
+        px = isCover ? 0.52 : 0.49;
+        py = isCover ? 0.45 : 0.44;
+        schedule();
       },
       { passive: true }
     );
   }
-
-  const onResize = () => {
-    if (resize()) render();
-  };
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(onResize).observe(cv);
-  else addEventListener('resize', onResize);
 }
 
-/* -------------------------------------------------------------------------- */
-/* high-contrast acid barcode                                                  */
-/* -------------------------------------------------------------------------- */
+function paintBarcodes(): void {
+  const canvases = document.querySelectorAll<HTMLCanvasElement>('canvas.barcode');
+  canvases.forEach((cv) => {
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const w = cv.width || 440;
+    const h = cv.height || 88;
+    const seedStr = cv.dataset.code || 'AR-005-2026';
+    let seed = 0;
+    for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
 
-function barcode(cv: HTMLCanvasElement): void {
-  const code = cv.dataset.barcode || 'ARCHIVE';
-  const w = cv.width;
-  const h = cv.height;
-  if (!w || !h) return;
+    ctx.fillStyle = INK;
+    ctx.fillRect(0, 0, w, h);
 
-  const ratio = dpr();
-  cv.width = Math.round(w * ratio);
-  cv.height = Math.round(h * ratio);
+    const bars = 68;
+    const padX = 10;
+    const usable = w - padX * 2;
+    const step = usable / bars;
+    const barH = h - 24;
 
-  const ctx = cv.getContext('2d');
-  if (!ctx) return;
-  ctx.scale(ratio, ratio);
-
-  ctx.fillStyle = '#09090b';
-  ctx.fillRect(0, 0, w, h);
-
-  const pad = 10;
-  const usable = w - pad * 2;
-  const slots = code.length * 4;
-  const unit = Math.max(2, usable / (slots * 2.15));
-
-  let x = pad;
-  for (let c = 0; c < code.length; c++) {
-    const ch = code.charCodeAt(c);
-    for (let k = 0; k < 4; k++) {
-      const barW = Math.max(1.5, (0.6 + hash(ch * 0.7 + k * 3.1 + c) * 1.3) * unit);
-      const gap = Math.max(1.5, (0.5 + hash(ch * 1.3 + k) * 0.9) * unit);
-      if (hash(ch + k * 1.7) > 0.28) {
-        ctx.fillStyle = k === 0 && c % 3 === 0 ? '#0038ff' : '#c6ff00';
-        ctx.fillRect(Math.round(x), 8, Math.round(barW), h - 16);
-      }
-      x += barW + gap;
-      if (x > w - pad) break;
+    for (let i = 0; i < bars; i++) {
+      const r = hash(seed + i * 1.37);
+      if (r < 0.28) continue;
+      const bw = r > 0.78 ? Math.max(2, step * 0.82) : Math.max(1.2, step * 0.46);
+      const isGuard = i === 0 || i === 1 || i === bars - 1 || i === bars - 2 || i === 34;
+      ctx.fillStyle = isGuard ? LIME : WHITE;
+      ctx.fillRect(Math.round(padX + i * step), 6, Math.round(bw), isGuard ? barH + 8 : barH);
     }
-    x += unit * 0.8;
-    if (x > w - pad) break;
-  }
+
+    ctx.fillStyle = '#8d8d96';
+    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.fillText(`SPEC // ${seedStr}   [GR-04]`, padX, h - 4);
+  });
 }
-
-/* -------------------------------------------------------------------------- */
-/* table of contents                                                           */
-/* -------------------------------------------------------------------------- */
-
-function initToc(): void {
-  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
-  if (!links.length) return;
-  const targets = links
-    .map((a) => {
-      const id = decodeURIComponent(a.hash.slice(1));
-      const el = id ? document.getElementById(id) : null;
-      return el ? { a, el } : null;
-    })
-    .filter((x): x is { a: HTMLAnchorElement; el: HTMLElement } => !!x);
-  if (!targets.length) return;
-
-  const mark = () => {
-    const edge = 120;
-    let active = targets[0];
-    for (const t of targets) {
-      if (t.el.getBoundingClientRect().top <= edge) active = t;
-      else break;
-    }
-    links.forEach((a) => a.classList.toggle('on', a === active.a));
-  };
-
-  let queued = false;
-  addEventListener(
-    'scroll',
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        mark();
-      });
-    },
-    { passive: true }
-  );
-  mark();
-}
-
-/* -------------------------------------------------------------------------- */
-/* boot                                                                        */
-/* -------------------------------------------------------------------------- */
 
 function boot(): void {
-  if (document.documentElement.dataset.skin !== 'graphic') return;
+  if (!isActiveSkin('graphic')) return;
 
-  document.body.classList.remove('locked');
   const motion = enableMotion();
-
-  document.querySelectorAll<HTMLCanvasElement>('canvas[data-barcode]').forEach(barcode);
-  initToc();
   initRail({ skin: 'graphic' });
+  paintBarcodes();
 
   if (!motion) {
-    settleEverything(plate);
+    settleEverything(paintOverlay);
     return;
   }
 
-  bootReveals(plate);
+  bootReveals(paintOverlay);
 }
 
 if (document.readyState === 'loading') {

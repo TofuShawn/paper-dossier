@@ -38,7 +38,14 @@ artwork.
 
 The `terminal`, `paper`, `static` and `graphic` skins are original to this
 template as well. They use the bundled OFL fonts below (Saira, Inter, and
-JetBrains Mono) and ship no third-party artwork or game assets.
+JetBrains Mono) and ship no game assets. The `graphic` skin includes two
+photographic plates in `public/graphic/`:
+
+- [`public/graphic/plate-orion.jpg`](public/graphic/plate-orion.jpg) — *Orion
+  engineering model in VAB clean room 01*, NASA / Kennedy Space Center
+  (Public Domain, U.S. Government work, via Wikimedia Commons).
+- [`public/graphic/hero-station.jpg`](public/graphic/hero-station.jpg) —
+  original brutalist relay station photograph created for this template.
 They are set in **Saira**, a variable font by Omnibus-Type, under the SIL Open
 Font License 1.1. The subset that ships is
 [`public/fonts/Saira.woff2`](public/fonts/Saira.woff2) — 86 kB, Latin plus the
