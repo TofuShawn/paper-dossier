@@ -825,6 +825,24 @@ body {
   color: var(--ceramic);
 }
 
+.figcap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--fg-mute);
+}
+
+.figcap b {
+  color: var(--fg);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 /* 2x3 Obsidian Telemetry Matrix */
 .cv-right .meta-rows {
   display: grid;
