@@ -1297,7 +1297,7 @@ article .g > aside.c9-12 {
 
 .prose {
   margin-top: 32px;
-  max-width: 68ch;
+  max-width: none;
 }
 
 .prose > * + * {
