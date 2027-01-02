@@ -935,7 +935,7 @@
 :root[data-skin='static'] article .c1-7 {
   order: 2;
   margin-top: 0;
-  max-width: 74ch;
+  max-width: none;
 }
 
 :root[data-skin='static'] article .toc {
@@ -943,7 +943,7 @@
   margin: 0 0 26px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--fg);
-  max-width: 74ch;
+  max-width: none;
 }
 
 /* The plate arrives wrapped in a plain `div` (see posts/[slug].astro), and that
@@ -953,20 +953,20 @@
    is also a plain div and must keep its own place at the end. */
 :root[data-skin='static'] article .g > aside > div:not(.sidenote) {
   order: 3;
-  max-width: 74ch;
+  max-width: none;
   margin-top: 30px !important;
 }
 
 :root[data-skin='static'] article .plate {
   order: 3;
   margin: 30px 0 0;
-  max-width: 74ch;
+  max-width: 520px;
 }
 
 :root[data-skin='static'] article .sidenote {
   order: 4;
   margin-top: 30px;
-  max-width: 74ch;
+  max-width: none;
 }
 
 :root[data-skin='static'] .prose {
